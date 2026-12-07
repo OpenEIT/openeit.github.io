@@ -4,7 +4,7 @@ Tutorial 2 - Bioimpedance Spectroscopy
 Introduction: 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Bioimpedance Spectroscopy is similar to the time series measurement in how it is setup, but instead of measuring at a single frequency we ramp between 80Hz and 80Khz to get different frequency responses for different materials. This is useful if you want to distinguish between types of material between the electrodes. 
+Bioimpedance Spectroscopy is similar to the time series measurement in how it is setup, but instead of measuring at a single frequency we sweep through 15 frequencies from 200 Hz to 70 kHz to get different frequency responses for different materials. This is useful if you want to distinguish between types of material between the electrodes. 
 
 Step 1: Device Set Up
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -37,15 +37,16 @@ This is going to depend on what area you are interested in measuring, but the th
 Step 3: Gather Data and Experiment!
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Press the 'ON' button on your EIT device. Make sure that you've charged the battery first. Start the software that you installed by following the installation section of this document. You should see the bluetooth device appear in the dropdown menu in the software and hit connect. If there is any problem, restart both the device and the software to refresh. 
+Charge the battery, plug the board in with its USB cable and turn it on. Start the dashboard (see the
+installation section), and connect to the board on the **Control** tab.
 
-Now the important part - on the Control screen type 'B' in the box to send data and hit send, this will switch it into bioimpedance data collection mode. Now simply click on the bioimpedance tab of the software, and you should see your data. 
+Now open the **Spectroscopy** tab: it puts the board in spectroscopy mode by itself, and you should see your data.
 
 .. image:: ./images/bioimpedance_spectroscopy_software.png
   :width: 600
-  :alt: Impedance Spectroscopy 
+  :alt: Impedance Spectroscopy
 
-You will see the spectrum and can easily record it by hitting the record button. 
+The tab draws each sweep once it is complete, about once a second. You can record the sweeps by pressing the **Record** button (see Tutorial 5).
 
 .. image:: ./images/bioimpedance_spectroscopy_apples_vs_oranges.png
   :width: 500

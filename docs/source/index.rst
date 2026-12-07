@@ -22,7 +22,17 @@ This project took lots of time and effort. If you'd like to see it maintained an
 
 
 
-Project Presentations 
+Save Your Data for pyEIT and EIDORS
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Press **Record** in the dashboard and every measurement is saved in two formats:
+
+- a text file of everything the board sent, which ``offline.py`` reconstructs in Python with `pyEIT <https://github.com/OpenEIT/pyEIT>`_, the toolbox the dashboard itself uses;
+- for imaging, an EIDORS ``.mat`` file with the frames and stimulation patterns, ready for `EIDORS <https://eidors3d.sourceforge.net/>`_ in MATLAB or Octave.
+
+See Tutorial 5 (Collecting Raw Data) for how.
+
+Project Presentations
 ^^^^^^^^^^^^^^^^^^^^^^
 Have a listen to the Amp Hour Podcast for a pleasant conversational piece on the project.
 
@@ -49,12 +59,18 @@ Have a listen to the Amp Hour Podcast for a pleasant conversational piece on the
 `Hackster Blogpost <https://blog.hackster.io/spectra-an-open-source-two-square-inch-biomedical-imager-f3a3111a36d2>`_
 
 
-Install the Software 
+Install the Software
 ^^^^^^^^^^^^^^^^^^^^^^
 
-`download the OpenEIT Installer for OSX <https://github.com/OpenEIT/OpenEIT/releases/download/v1.0/OpenEIT-1.0.0.dmg>`_
+The OpenEIT dashboard runs on Windows, macOS and Linux with Python 3.13. Download it from GitHub, install its
+requirements and start it; it opens in your web browser::
 
-Or click on the left menu where it says 'installation' to get detailed instructions applicable to OSX, Windows and Linux. 
+    git clone https://github.com/OpenEIT/OpenEIT.git
+    cd OpenEIT
+    pip install -r requirements.txt
+    python app.py
+
+Then open `<http://127.0.0.1:8050/>`_. Click on 'installation' in the left menu for the full steps.
 
 .. image:: ./images/software.png
   :height: 250
@@ -90,6 +106,8 @@ Guide
    tutorial1-timeseries
    tutorial2-bioimpedancespectroscopy
    tutorial3-eitalgorithms
+   tutorial4-firmwareupdate
+   tutorial5-rawdata
    faq
    license
    help

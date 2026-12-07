@@ -5,7 +5,8 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <title>FAQ &mdash; OpenEIT 1.0.0 documentation</title>
@@ -26,10 +27,12 @@
 
   <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="LICENSE" href="license.html" />
-    <link rel="prev" title="Tutorial 3 - EIT Algorithms" href="tutorial3-eitalgorithms.html" /> 
+    <link rel="prev" title="Tutorial 5 - Collecting Raw Data" href="tutorial5-rawdata.html" /> 
 
   
   <script src="_static/js/modernizr.min.js"></script>
@@ -74,9 +77,6 @@
           </a>
 
           
-            
-            
-          
 
           
 <div role="search">
@@ -97,13 +97,15 @@
               
             
             
-              <p class="caption"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial1-timeseries.html">Tutorial 1 - Time Series</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial2-bioimpedancespectroscopy.html">Tutorial 2 - Bioimpedance Spectroscopy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial3-eitalgorithms.html">Tutorial 3 - EIT Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial4-firmwareupdate.html">Tutorial 4 - Updating the Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial5-rawdata.html">Tutorial 5 - Collecting Raw Data</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">FAQ</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#question-1">Question 1:</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#question-2">Question 2:</a></li>
@@ -177,32 +179,35 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
             
-  <div class="section" id="faq">
-<h1>FAQ<a class="headerlink" href="#faq" title="Permalink to this headline">¶</a></h1>
-<div class="section" id="question-1">
-<h2>Question 1:<a class="headerlink" href="#question-1" title="Permalink to this headline">¶</a></h2>
+  <section id="faq">
+<h1>FAQ<a class="headerlink" href="#faq" title="Link to this heading"></a></h1>
+<section id="question-1">
+<h2>Question 1:<a class="headerlink" href="#question-1" title="Link to this heading"></a></h2>
 <p><strong>How do I insert and remove the flex PCB cable?</strong></p>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/Xu2VkoUc4vU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-<div class="section" id="question-2">
-<h2>Question 2:<a class="headerlink" href="#question-2" title="Permalink to this headline">¶</a></h2>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Xu2VkoUc4vU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></section>
+<section id="question-2">
+<h2>Question 2:<a class="headerlink" href="#question-2" title="Link to this heading"></a></h2>
 <p><strong>I wish to run it with a battery - how do I do that?</strong></p>
 <p>The following battery will fit perfectly within the case, and should be connected to the white connecter. <a class="reference external" href="https://www.mouser.com/ProductDetail/SparkFun/PRT-13854?qs=%2Fha2pyFaduhhffVdrtA13QFmgMgxqz4D6Ok5h%2FDT9uAKN5KRgjnjIA%3D%3D">Link to battery here</a></p>
-</div>
-<div class="section" id="question-3">
-<h2>Question 3:<a class="headerlink" href="#question-3" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="question-3">
+<h2>Question 3:<a class="headerlink" href="#question-3" title="Link to this heading"></a></h2>
 <p><strong>I appreciate the IEC60601-1 compliance for biomedical applications, as it ensures safe use and small currents. However, I have a non-biological application where I’d like to remove the DC filters, how can I do it?</strong></p>
 <p>The IEC filters can be bypassed by adding jumpers. Below I show three pictures, one of example 2.54mm suitable jumpers from Digikey, a second picture of the board without jumpers, and a third picture of the board with jumpers correctly in place. Now, Spectra is operating without the IEC compliant filters enabling you to change the current, and also get the most accurate phase measurement(the capacitor in the IEC filter slightly alters the phase). Do remember that you accept all risk for using your Spectra.</p>
-<a class="reference internal image-reference" href="_images/IEC_jumper.jpg"><img alt="Example jumpers" src="_images/IEC_jumper.jpg" style="width: 150px;" /></a>
-<a class="reference internal image-reference" href="_images/IEC_compliant_jumper_PCB.jpg"><img alt="Spectra is in IEC compliant mode." src="_images/IEC_compliant_jumper_PCB.jpg" style="width: 150px;" /></a>
-<a class="reference internal image-reference" href="_images/IEC_jumper_PCB.jpg"><img alt="Dashboard Screenshot" src="_images/IEC_jumper_PCB.jpg" style="width: 150px;" /></a>
-</div>
-<div class="section" id="question-4">
-<h2>Question 4:<a class="headerlink" href="#question-4" title="Permalink to this headline">¶</a></h2>
+<a class="reference internal image-reference" href="_images/IEC_jumper.jpg"><img alt="Example jumpers" src="_images/IEC_jumper.jpg" style="width: 150px;" />
+</a>
+<a class="reference internal image-reference" href="_images/IEC_compliant_jumper_PCB.jpg"><img alt="Spectra is in IEC compliant mode." src="_images/IEC_compliant_jumper_PCB.jpg" style="width: 150px;" />
+</a>
+<a class="reference internal image-reference" href="_images/IEC_jumper_PCB.jpg"><img alt="Dashboard Screenshot" src="_images/IEC_jumper_PCB.jpg" style="width: 150px;" />
+</a>
+</section>
+<section id="question-4">
+<h2>Question 4:<a class="headerlink" href="#question-4" title="Link to this heading"></a></h2>
 <p><strong>Where is the code kept and how can I contribute to it?</strong></p>
 <p>Below is a link to the repositories. If you’d like to collaborate on this project, have a look at the issues existing in each of the repositories and create a pull request to solve one, or create an issue of your own.</p>
 <p><a class="reference external" href="https://github.com/openeit">Code</a></p>
-</div>
-</div>
+</section>
+</section>
 
 
            </div>
@@ -215,7 +220,7 @@
         <a href="license.html" class="btn btn-neutral float-right" title="LICENSE" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
       
       
-        <a href="tutorial3-eitalgorithms.html" class="btn btn-neutral" title="Tutorial 3 - EIT Algorithms" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+        <a href="tutorial5-rawdata.html" class="btn btn-neutral" title="Tutorial 5 - Collecting Raw Data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
       
     </div>
   
@@ -245,11 +250,12 @@
 
     
     
-      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
-        <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
-        <script src="_static/doctools.js"></script>
-        <script src="_static/language_data.js"></script>
+      
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=8d563738"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     
 
   

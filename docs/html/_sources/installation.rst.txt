@@ -1,7 +1,7 @@
 Installation
 =============
 
-Below are both text/picture based installation directions and a video which takes the user from receiving and unpackaging a Spectra EIT and Bioimpedance device through to EIT image reconstructions. 
+Below are text and picture installation directions, and a video which takes you from unpacking a Spectra EIT and Bioimpedance device through to EIT image reconstructions. The video shows an earlier version of the software: where they differ, follow the text.
 
 .. raw:: html
 
@@ -10,14 +10,23 @@ Below are both text/picture based installation directions and a video which take
 
 Step 1: Install the Software
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-If you have OSX you can run a simple installer by downloading the following DMG then double click to install it as an application. 
+The dashboard is a Python program that runs on Windows, macOS and Linux and shows its pages in your web browser.
+You need Python 3.13. Download the dashboard from GitHub and install the Python modules it uses::
 
+    git clone https://github.com/OpenEIT/OpenEIT.git
+    cd OpenEIT
+    pip install -r requirements.txt
 
-`download the OpenEIT Installer for OSX <https://github.com/OpenEIT/OpenEIT/releases/download/v1.01/OpenEIT.zip>`_
+The README has more detail, including installing in a virtual environment: `<https://github.com/OpenEIT/OpenEIT>`_
 
+On Windows the board's USB serial driver (VCP) is normally installed automatically. If the board doesn't
+appear as a COM port, install it from `<https://ftdichip.com/drivers/vcp-drivers/>`_.
 
-If you are not running OSX or wish to tinker with the code, you will need to install the python modules by following the directions in the readme here: 
-`<https://github.com/OpenEIT/OpenEIT>`_
+Start the dashboard::
+
+    python app.py
+
+and open `<http://127.0.0.1:8050/>`_ in your browser.
 
 Congratulations! You should see the software running and it will look like this:
 
@@ -28,17 +37,33 @@ Congratulations! You should see the software running and it will look like this:
 Step 2: Device Set Up
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Press the 'ON' button on your EIT device. Make sure that you've charged the battery first. You can also put some water in tank, just enough so that the electrodes are under water. 
+Charge the battery first. Plug the board into your computer with its micro USB cable and turn the switch to the
+'ON' position. You can also put some water in the tank, just enough so that the electrodes are under water.
+
+.. image:: ./images/on_switch.png
+  :width: 300
+  :alt: The ON switch
 
 .. image:: ./images/spectra_kit_with_fruit.jpg
   :width: 300
-  :alt: Dashboard Screenshot
+  :alt: Spectra kit
 
 Step 3: Gather Data and Experiment
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-You should see the bluetooth device appear in the dropdown menu in the software and hit connect. If there is any problem, restart both the device and the software to refresh. 
+On the **Control** tab, choose the board's port from the dropdown and press **Connect**. If you plugged the
+board in after starting the dashboard, press **Refresh ports** first. The line under the buttons shows the
+board's mode and firmware version. If a red box says the board has the original firmware, see Tutorial 4 to
+update it.
 
-Once you are connected you can do electical impedance image reconstructions. Just go to the reconstruction tab and then move an object around the tank. You should see the outline of the image being reconstructed. You can try different numbers of electrodes, baselining the image to change the scale, time series data for looking at impedance based changes in cells, spectroscopy to see dielectric spectrums and more. 
+.. image:: ./images/dashboard_control.png
+  :width: 500
+  :alt: The Control tab
+
+Each of the other tabs puts the board in its own mode when you open it. Go to the **Imaging** tab, choose 8, 16
+or 32 electrodes, and move an object around the tank: you should see its outline in the image. Press
+**Baseline** to compare against the tank as it is now. You can also try time series data for looking at
+impedance changes over time, spectroscopy to see dielectric spectra, and the Raw tab to look at single
+measurements in detail.
 
 .. image:: ./images/picturegrid.png
   :width: 400

@@ -5,7 +5,8 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <title>Documentation and Tutorials for OpenEIT &mdash; OpenEIT 1.0.0 documentation</title>
@@ -26,6 +27,8 @@
 
   <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Introduction" href="introduction.html" /> 
@@ -73,9 +76,6 @@
           </a>
 
           
-            
-            
-          
 
           
 <div role="search">
@@ -96,13 +96,15 @@
               
             
             
-              <p class="caption"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial1-timeseries.html">Tutorial 1 - Time Series</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial2-bioimpedancespectroscopy.html">Tutorial 2 - Bioimpedance Spectroscopy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial3-eitalgorithms.html">Tutorial 3 - EIT Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial4-firmwareupdate.html">Tutorial 4 - Updating the Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial5-rawdata.html">Tutorial 5 - Collecting Raw Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">LICENSE</a></li>
 <li class="toctree-l1"><a class="reference internal" href="help.html">HELP</a></li>
@@ -170,20 +172,30 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
             
-  <div class="section" id="documentation-and-tutorials-for-openeit">
-<h1>Documentation and Tutorials for OpenEIT<a class="headerlink" href="#documentation-and-tutorials-for-openeit" title="Permalink to this headline">¶</a></h1>
-<div class="section" id="buy-a-spectra-eit-kit">
-<h2>Buy a Spectra EIT kit!<a class="headerlink" href="#buy-a-spectra-eit-kit" title="Permalink to this headline">¶</a></h2>
+  <section id="documentation-and-tutorials-for-openeit">
+<h1>Documentation and Tutorials for OpenEIT<a class="headerlink" href="#documentation-and-tutorials-for-openeit" title="Link to this heading"></a></h1>
+<section id="buy-a-spectra-eit-kit">
+<h2>Buy a Spectra EIT kit!<a class="headerlink" href="#buy-a-spectra-eit-kit" title="Link to this heading"></a></h2>
 <p>Support this effort by getting your own kit!</p>
 <p><a class="reference external" href="https://mindseyebiomedical.com/">https://mindseyebiomedical.com/</a></p>
-<a class="reference internal image-reference" href="_images/spectra-whitebackground.png"><img alt="Spectra Kit" class="align-center" src="_images/spectra-whitebackground.png" style="height: 250px;" /></a>
-</div>
-<div class="section" id="donate">
-<h2>Donate!<a class="headerlink" href="#donate" title="Permalink to this headline">¶</a></h2>
+<a class="reference internal image-reference" href="_images/spectra-whitebackground.png"><img alt="Spectra Kit" class="align-center" src="_images/spectra-whitebackground.png" style="height: 250px;" />
+</a>
+</section>
+<section id="donate">
+<h2>Donate!<a class="headerlink" href="#donate" title="Link to this heading"></a></h2>
 <p>This project took lots of time and effort. If you’d like to see it maintained and a next revision come out, we’d love and need your support! Imagine a world where everyone had access to medical imaging! You can make a difference - every little bit counts.</p>
-  <center><a class="dbox-donation-button" href="https://donorbox.org/donate-to-make-biomedical-imaging-more-accessible?hide_donation_meter=true" style="background:#2d81c5 url(https://d1iczxrky3cnb2.cloudfront.net/red_logo.png) no-repeat 56px center; color: #fff;text-decoration: none;font-family: Verdana,sans-serif;display: inline-block;font-size: 16px;padding: 17px 64px 17px 94px; -webkit-border-radius: 4px; -moz-border-radius: 4px; border-radius: 4px; box-shadow: 0 2px 0 0 #1f5a89; text-shadow: 0 1px rgba(0, 0, 0, 0.3);" >Donate</a></center></div>
-<div class="section" id="project-presentations">
-<h2>Project Presentations<a class="headerlink" href="#project-presentations" title="Permalink to this headline">¶</a></h2>
+  <center><a class="dbox-donation-button" href="https://donorbox.org/donate-to-make-biomedical-imaging-more-accessible?hide_donation_meter=true" style="background:#2d81c5 url(https://d1iczxrky3cnb2.cloudfront.net/red_logo.png) no-repeat 56px center; color: #fff;text-decoration: none;font-family: Verdana,sans-serif;display: inline-block;font-size: 16px;padding: 17px 64px 17px 94px; -webkit-border-radius: 4px; -moz-border-radius: 4px; border-radius: 4px; box-shadow: 0 2px 0 0 #1f5a89; text-shadow: 0 1px rgba(0, 0, 0, 0.3);" >Donate</a></center></section>
+<section id="save-your-data-for-pyeit-and-eidors">
+<h2>Save Your Data for pyEIT and EIDORS<a class="headerlink" href="#save-your-data-for-pyeit-and-eidors" title="Link to this heading"></a></h2>
+<p>Press <strong>Record</strong> in the dashboard and every measurement is saved in two formats:</p>
+<ul class="simple">
+<li><p>a text file of everything the board sent, which <code class="docutils literal notranslate"><span class="pre">offline.py</span></code> reconstructs in Python with <a class="reference external" href="https://github.com/OpenEIT/pyEIT">pyEIT</a>, the toolbox the dashboard itself uses;</p></li>
+<li><p>for imaging, an EIDORS <code class="docutils literal notranslate"><span class="pre">.mat</span></code> file with the frames and stimulation patterns, ready for <a class="reference external" href="https://eidors3d.sourceforge.net/">EIDORS</a> in MATLAB or Octave.</p></li>
+</ul>
+<p>See Tutorial 5 (Collecting Raw Data) for how.</p>
+</section>
+<section id="project-presentations">
+<h2>Project Presentations<a class="headerlink" href="#project-presentations" title="Link to this heading"></a></h2>
 <p>Have a listen to the Amp Hour Podcast for a pleasant conversational piece on the project.</p>
 <p><a class="reference external" href="https://theamphour.com/448-an-interview-with-jean-rintoul/">Amp Hour Podcast</a></p>
 <p><a class="reference external" href="https://hackaday.io/project/159737-spectra-open-biomedical-imaging">Hackaday Project write up</a></p>
@@ -196,24 +208,34 @@
 <p><a class="reference external" href="https://youtu.be/wUPrBr_ZqGQ">NeurotechX Webinar</a></p>
 <p><a class="reference external" href="https://www.youtube.com/watch?v=7Pgiw6_FV2o">Hackster Interview</a></p>
 <p><a class="reference external" href="https://blog.hackster.io/spectra-an-open-source-two-square-inch-biomedical-imager-f3a3111a36d2">Hackster Blogpost</a></p>
+</section>
+<section id="install-the-software">
+<h2>Install the Software<a class="headerlink" href="#install-the-software" title="Link to this heading"></a></h2>
+<p>The OpenEIT dashboard runs on Windows, macOS and Linux with Python 3.13. Download it from GitHub, install its
+requirements and start it; it opens in your web browser:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">OpenEIT</span><span class="o">/</span><span class="n">OpenEIT</span><span class="o">.</span><span class="n">git</span>
+<span class="n">cd</span> <span class="n">OpenEIT</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">r</span> <span class="n">requirements</span><span class="o">.</span><span class="n">txt</span>
+<span class="n">python</span> <span class="n">app</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
 </div>
-<div class="section" id="install-the-software">
-<h2>Install the Software<a class="headerlink" href="#install-the-software" title="Permalink to this headline">¶</a></h2>
-<p><a class="reference external" href="https://github.com/OpenEIT/OpenEIT/releases/download/v1.0/OpenEIT-1.0.0.dmg">download the OpenEIT Installer for OSX</a></p>
-<p>Or click on the left menu where it says ‘installation’ to get detailed instructions applicable to OSX, Windows and Linux.</p>
-<a class="reference internal image-reference" href="_images/software.png"><img alt="phantom example" class="align-center" src="_images/software.png" style="height: 250px;" /></a>
-</div>
-<div class="section" id="join-the-community-technical-discussion-list">
-<h2>Join the Community Technical Discussion List<a class="headerlink" href="#join-the-community-technical-discussion-list" title="Permalink to this headline">¶</a></h2>
+<p>Then open <a class="reference external" href="http://127.0.0.1:8050/">http://127.0.0.1:8050/</a>. Click on ‘installation’ in the left menu for the full steps.</p>
+<a class="reference internal image-reference" href="_images/software.png"><img alt="phantom example" class="align-center" src="_images/software.png" style="height: 250px;" />
+</a>
+</section>
+<section id="join-the-community-technical-discussion-list">
+<h2>Join the Community Technical Discussion List<a class="headerlink" href="#join-the-community-technical-discussion-list" title="Link to this heading"></a></h2>
 <p>Ask questions, or talk with others about ideas you might want to try.</p>
 <p><a class="reference external" href="https://groups.google.com/group/OpenBiomedicalImaging/boxsubscribe">Developer Mailing List</a></p>
-<a class="reference internal image-reference" href="_images/picturegrid.png"><img alt="phantom example" src="_images/picturegrid.png" style="height: 300px;" /></a>
-<a class="reference internal image-reference" href="_images/LungscomparedtoCTScan.png"><img alt="Rotating Item and Recreating an Image" src="_images/LungscomparedtoCTScan.png" style="height: 300px;" /></a>
-</div>
-<div class="section" id="guide">
-<h2>Guide<a class="headerlink" href="#guide" title="Permalink to this headline">¶</a></h2>
+<a class="reference internal image-reference" href="_images/picturegrid.png"><img alt="phantom example" src="_images/picturegrid.png" style="height: 300px;" />
+</a>
+<a class="reference internal image-reference" href="_images/LungscomparedtoCTScan.png"><img alt="Rotating Item and Recreating an Image" src="_images/LungscomparedtoCTScan.png" style="height: 300px;" />
+</a>
+</section>
+<section id="guide">
+<h2>Guide<a class="headerlink" href="#guide" title="Link to this heading"></a></h2>
 <div class="toctree-wrapper compound">
-<p class="caption"><span class="caption-text">Contents:</span></p>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
@@ -242,6 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="tutorial3-eitalgorithms.html#step-1-algorithm-overview">Step 1: Algorithm Overview</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial4-firmwareupdate.html">Tutorial 4 - Updating the Firmware</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorial4-firmwareupdate.html#introduction">Introduction:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial4-firmwareupdate.html#step-1-check-which-firmware-your-board-has">Step 1: Check Which Firmware Your Board Has</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial4-firmwareupdate.html#step-2-one-time-install-with-a-j-link">Step 2: One-Time Install with a J-Link</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial4-firmwareupdate.html#step-3-update-over-usb">Step 3: Update over USB</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial5-rawdata.html">Tutorial 5 - Collecting Raw Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorial5-rawdata.html#introduction">Introduction:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial5-rawdata.html#step-1-record-from-the-dashboard-pyeit-and-eidors-formats">Step 1: Record from the Dashboard (pyEIT and EIDORS formats)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial5-rawdata.html#step-2-look-at-one-measurement-on-the-raw-tab">Step 2: Look at One Measurement on the Raw Tab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial5-rawdata.html#step-3-read-the-board-from-your-own-program">Step 3: Read the Board from Your Own Program</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="faq.html#question-1">Question 1:</a></li>
 <li class="toctree-l2"><a class="reference internal" href="faq.html#question-2">Question 2:</a></li>
@@ -253,16 +289,16 @@
 <li class="toctree-l1"><a class="reference internal" href="help.html">HELP</a></li>
 </ul>
 </div>
-</div>
-</div>
-<div class="section" id="indices-and-tables">
-<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Permalink to this headline">¶</a></h1>
+</section>
+</section>
+<section id="indices-and-tables">
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
 <ul class="simple">
 <li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
 <li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
 <li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
 </ul>
-</div>
+</section>
 
 
            </div>
@@ -303,11 +339,12 @@
 
     
     
-      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
-        <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
-        <script src="_static/doctools.js"></script>
-        <script src="_static/language_data.js"></script>
+      
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=8d563738"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     
 
   

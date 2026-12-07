@@ -1,0 +1,307 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Tutorial 4 - Updating the Firmware &mdash; OpenEIT 1.0.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Tutorial 5 - Collecting Raw Data" href="tutorial5-rawdata.html" />
+    <link rel="prev" title="Tutorial 3 - EIT Algorithms" href="tutorial3-eitalgorithms.html" /> 
+
+  
+  <script src="_static/js/modernizr.min.js"></script>
+
+
+  <!-- Facebook Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '436909923780066');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=436909923780066&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Facebook Pixel Code -->
+
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="index.html" class="icon icon-home"> OpenEIT
+          
+
+          
+          </a>
+
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial1-timeseries.html">Tutorial 1 - Time Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial2-bioimpedancespectroscopy.html">Tutorial 2 - Bioimpedance Spectroscopy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial3-eitalgorithms.html">Tutorial 3 - EIT Algorithms</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Tutorial 4 - Updating the Firmware</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">Introduction:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-1-check-which-firmware-your-board-has">Step 1: Check Which Firmware Your Board Has</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-2-one-time-install-with-a-j-link">Step 2: One-Time Install with a J-Link</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-3-update-over-usb">Step 3: Update over USB</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial5-rawdata.html">Tutorial 5 - Collecting Raw Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">LICENSE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="help.html">HELP</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">OpenEIT</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html">Docs</a> &raquo;</li>
+        
+      <li>Tutorial 4 - Updating the Firmware</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="_sources/tutorial4-firmwareupdate.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="tutorial-4-updating-the-firmware">
+<h1>Tutorial 4 - Updating the Firmware<a class="headerlink" href="#tutorial-4-updating-the-firmware" title="Link to this heading"></a></h1>
+<section id="introduction">
+<h2>Introduction:<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>The firmware is the program that runs on Spectra. New versions make measurements faster and quieter and add
+features to the dashboard, such as the Raw tab and the time series sample rate. Once your board has the current
+firmware and its USB bootloader, you can update it from the dashboard over the same USB cable you use for data.</p>
+<p>The firmware and its full instructions are here: <a class="reference external" href="https://github.com/OpenEIT/Firmware">https://github.com/OpenEIT/Firmware</a></p>
+</section>
+<section id="step-1-check-which-firmware-your-board-has">
+<h2>Step 1: Check Which Firmware Your Board Has<a class="headerlink" href="#step-1-check-which-firmware-your-board-has" title="Link to this heading"></a></h2>
+<p>Connect to your board on the <strong>Control</strong> tab. The line under the buttons shows the firmware version, for example
+<code class="docutils literal notranslate"><span class="pre">firmware</span> <span class="pre">2.15.0</span></code>.</p>
+<p>If instead a red box says <strong>This board has the original firmware</strong>, your board still runs the firmware it
+shipped with. It works with the dashboard (Imaging, Time Series and Spectroscopy), but slowly, and the Raw tab,
+the measurement settings and Firmware update need the current firmware. Go to Step 2 once; after that, every
+update is Step 3.</p>
+<a class="reference internal image-reference" href="_images/dashboard_control.png"><img alt="The Control tab" src="_images/dashboard_control.png" style="width: 600px;" />
+</a>
+</section>
+<section id="step-2-one-time-install-with-a-j-link">
+<h2>Step 2: One-Time Install with a J-Link<a class="headerlink" href="#step-2-one-time-install-with-a-j-link" title="Link to this heading"></a></h2>
+<p>A board with the original firmware has no USB bootloader, so the first install needs a SEGGER J-Link
+programmer connected to the board’s programming header. It writes the current firmware and the bootloader in
+one go.</p>
+<ol class="arabic">
+<li><p>Install the build tools, following the guide in the Firmware repository: <a class="reference external" href="https://github.com/OpenEIT/Firmware/blob/main/gcc/README.md">gcc/README.md</a>.</p></li>
+<li><p>Connect the J-Link to the board. Power the board from its battery and <strong>unplug the USB cable</strong>: the J-Link
+and the USB serial port can’t be used at the same time.</p></li>
+<li><p>Run the one-time install, as described in
+<a class="reference external" href="https://github.com/OpenEIT/Firmware/blob/main/bootloader/README.md#one-time-install-j-link">bootloader/README.md</a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="n">bootloader</span>
+<span class="n">make</span> <span class="n">flash</span><span class="o">-</span><span class="n">full</span>
+</pre></div>
+</div>
+<p>On Windows, add the J-Link path and Python name, for example
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">flash-full</span> <span class="pre">JLINK=&quot;/c/Program</span> <span class="pre">Files/SEGGER/JLink_V998/JLink.exe&quot;</span> <span class="pre">PYTHON=python</span></code>.</p>
+</li>
+<li><p>Unplug the J-Link, plug in the USB cable, and connect on the Control tab. The line under the buttons now
+shows the firmware version, and the red box is gone.</p></li>
+</ol>
+</section>
+<section id="step-3-update-over-usb">
+<h2>Step 3: Update over USB<a class="headerlink" href="#step-3-update-over-usb" title="Link to this heading"></a></h2>
+<p>From now on you don’t need the J-Link.</p>
+<ol class="arabic">
+<li><p>Build the firmware for the bootloader, in the Firmware repository’s <code class="docutils literal notranslate"><span class="pre">gcc</span></code> folder:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="n">BOOTLOADER</span><span class="o">=</span><span class="mi">1</span>
+</pre></div>
+</div>
+<p>This makes <code class="docutils literal notranslate"><span class="pre">gcc/build_app/openeit.hex</span></code>.</p>
+</li>
+<li><p>On the dashboard’s <strong>Control</strong> tab, in the <strong>Firmware update</strong> section, drop that file in the box (or choose
+it). The dashboard checks the file and refuses one built without <code class="docutils literal notranslate"><span class="pre">BOOTLOADER=1</span></code>.</p></li>
+<li><p>Press <strong>Update firmware</strong>. The dashboard disconnects, updates the board (erase, write, CRC check), then
+reconnects and puts the board back in the mode it was in.</p></li>
+</ol>
+<p>If an update is interrupted (a cable pulled out, the window closed), the board waits in its bootloader. Press
+<strong>Update firmware</strong> again to finish.</p>
+<p>You can also update from a terminal, with the dashboard closed: <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">BOOTLOADER=1</span> <span class="pre">upload</span></code> in the <code class="docutils literal notranslate"><span class="pre">gcc</span></code>
+folder finds the board’s port and sends the firmware.</p>
+<p>Congratulations! Your board now has the current firmware, and future updates take a few seconds over USB.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="tutorial5-rawdata.html" class="btn btn-neutral float-right" title="Tutorial 5 - Collecting Raw Data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="tutorial3-eitalgorithms.html" class="btn btn-neutral" title="Tutorial 3 - EIT Algorithms" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2018, Jean Rintoul
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    
+    
+      
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=8d563738"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+
+  
+
+  <script type="text/javascript" src="_static/js/theme.js"></script>
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

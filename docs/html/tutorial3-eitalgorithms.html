@@ -5,7 +5,8 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <title>Tutorial 3 - EIT Algorithms &mdash; OpenEIT 1.0.0 documentation</title>
@@ -26,9 +27,11 @@
 
   <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="FAQ" href="faq.html" />
+    <link rel="next" title="Tutorial 4 - Updating the Firmware" href="tutorial4-firmwareupdate.html" />
     <link rel="prev" title="Tutorial 2 - Bioimpedance Spectroscopy" href="tutorial2-bioimpedancespectroscopy.html" /> 
 
   
@@ -74,9 +77,6 @@
           </a>
 
           
-            
-            
-          
 
           
 <div role="search">
@@ -97,7 +97,7 @@
               
             
             
-              <p class="caption"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
@@ -108,6 +108,8 @@
 <li class="toctree-l2"><a class="reference internal" href="#step-1-algorithm-overview">Step 1: Algorithm Overview</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial4-firmwareupdate.html">Tutorial 4 - Updating the Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial5-rawdata.html">Tutorial 5 - Collecting Raw Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">LICENSE</a></li>
 <li class="toctree-l1"><a class="reference internal" href="help.html">HELP</a></li>
@@ -175,31 +177,34 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
             
-  <div class="section" id="tutorial-3-eit-algorithms">
-<h1>Tutorial 3 - EIT Algorithms<a class="headerlink" href="#tutorial-3-eit-algorithms" title="Permalink to this headline">¶</a></h1>
-<div class="section" id="introduction">
-<h2>Introduction:<a class="headerlink" href="#introduction" title="Permalink to this headline">¶</a></h2>
+  <section id="tutorial-3-eit-algorithms">
+<h1>Tutorial 3 - EIT Algorithms<a class="headerlink" href="#tutorial-3-eit-algorithms" title="Link to this heading"></a></h1>
+<section id="introduction">
+<h2>Introduction:<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
 <p>Electrical Impedance Tomography results can be highly varied and depends on a few basic things like the number of electrodes you are using, the order of measurements(adjacent versus opposition method), how you baseline the data, and of course which algorithm you use.</p>
-</div>
-<div class="section" id="step-1-algorithm-overview">
-<h2>Step 1: Algorithm Overview<a class="headerlink" href="#step-1-algorithm-overview" title="Permalink to this headline">¶</a></h2>
-<p>There are three algorithms in this project - Graz Consensus, Gauss-Newton or the Jacobian method, and Back Projection. Each has it’s own pros and cons and can be tuned.
+</section>
+<section id="step-1-algorithm-overview">
+<h2>Step 1: Algorithm Overview<a class="headerlink" href="#step-1-algorithm-overview" title="Link to this heading"></a></h2>
+<p>There are three algorithms in this project, chosen on the Imaging tab: <code class="docutils literal notranslate"><span class="pre">greit</span></code> (the Graz consensus, GREIT), <code class="docutils literal notranslate"><span class="pre">jac</span></code> (Gauss-Newton, the Jacobian method) and <code class="docutils literal notranslate"><span class="pre">bp</span></code> (back projection). Each has its own pros and cons and can be tuned. The Imaging tab also chooses 8, 16 or 32 electrodes, and its <strong>Baseline</strong> button sets the reference the image is compared against. With the current firmware the image updates about 6 times a second at 16 electrodes, up to about 30 a second at 8, and every 0.8 s at 32.
 The Spectra kit is using a python port of EIDORS called pyEIT. This means that you can used most of EIDORS functionality in python.</p>
 <p>For more detail on pyEIT start with the readme here - <a class="reference external" href="https://github.com/OpenEIT/pyEIT">https://github.com/OpenEIT/pyEIT</a></p>
 <p>For more detail on EIDORS and tutorials see - <a class="reference external" href="http://eidors3d.sourceforge.net/tutorial/tutorial.shtml">http://eidors3d.sourceforge.net/tutorial/tutorial.shtml</a></p>
-<p>A couple of things this project would really benefit from if you felt like contributing are:</p>
-<ol class="arabic simple">
-<li><p>a data file exchange format to import data from Spectra into EIDORS directly(should be doable but maintainer does not own Matlab currently to do this).</p></li>
-<li><p>A D-Bar algorithm implementation in python, potentially added to pyEIT. Here is a link to the matlab code and documentation for it - <a href="#id1"><span class="problematic" id="id2">`&lt;https://blog.fips.fi/tomography/eit/the-d-bar-method-for-electrical-impedance-tomography-simulated-data/ &gt;`_</span></a></p></li>
-</ol>
-<a class="reference internal image-reference" href="_images/EIT_Description.png"><img alt="32 electrode EIT" src="_images/EIT_Description.png" style="width: 400px;" /></a>
-<a class="reference internal image-reference" href="_images/eit32.jpeg"><img alt="32 electrode EIT" src="_images/eit32.jpeg" style="width: 400px;" /></a>
-<a class="reference internal image-reference" href="_images/software.png"><img alt="Software View" src="_images/software.png" style="width: 400px;" /></a>
-<a class="reference internal image-reference" href="_images/gestures.png"><img alt="32 electrode EIT" src="_images/gestures.png" style="width: 400px;" /></a>
-<a class="reference internal image-reference" href="_images/picturegrid.png"><img alt="32 electrode EIT" src="_images/picturegrid.png" style="width: 400px;" /></a>
-<a class="reference internal image-reference" href="_images/LungscomparedtoCTScan.png"><img alt="32 electrode EIT" src="_images/LungscomparedtoCTScan.png" style="width: 400px;" /></a>
-</div>
-</div>
+<p><strong>Saving data for pyEIT and EIDORS.</strong> Every recording made with the dashboard’s <strong>Record</strong> button can be reconstructed outside the dashboard: in Python with pyEIT (the recording’s text file, read by <code class="docutils literal notranslate"><span class="pre">offline.py</span></code>) and, for imaging recordings, in MATLAB or Octave with EIDORS (the <code class="docutils literal notranslate"><span class="pre">_eidors.mat</span></code> file saved beside it). See Tutorial 5.</p>
+<p>Something this project would really benefit from, if you felt like contributing, is a D-Bar algorithm implementation in python, potentially added to pyEIT. Here is a link to the matlab code and documentation for it - <a class="reference external" href="https://blog.fips.fi/tomography/eit/the-d-bar-method-for-electrical-impedance-tomography-simulated-data/">https://blog.fips.fi/tomography/eit/the-d-bar-method-for-electrical-impedance-tomography-simulated-data/</a></p>
+<a class="reference internal image-reference" href="_images/EIT_Description.png"><img alt="32 electrode EIT" src="_images/EIT_Description.png" style="width: 400px;" />
+</a>
+<a class="reference internal image-reference" href="_images/eit32.jpeg"><img alt="32 electrode EIT" src="_images/eit32.jpeg" style="width: 400px;" />
+</a>
+<a class="reference internal image-reference" href="_images/software.png"><img alt="Software View" src="_images/software.png" style="width: 400px;" />
+</a>
+<a class="reference internal image-reference" href="_images/gestures.png"><img alt="32 electrode EIT" src="_images/gestures.png" style="width: 400px;" />
+</a>
+<a class="reference internal image-reference" href="_images/picturegrid.png"><img alt="32 electrode EIT" src="_images/picturegrid.png" style="width: 400px;" />
+</a>
+<a class="reference internal image-reference" href="_images/LungscomparedtoCTScan.png"><img alt="32 electrode EIT" src="_images/LungscomparedtoCTScan.png" style="width: 400px;" />
+</a>
+</section>
+</section>
 
 
            </div>
@@ -209,7 +214,7 @@ The Spectra kit is using a python port of EIDORS called pyEIT. This means that y
   
     <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
       
-        <a href="faq.html" class="btn btn-neutral float-right" title="FAQ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+        <a href="tutorial4-firmwareupdate.html" class="btn btn-neutral float-right" title="Tutorial 4 - Updating the Firmware" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
       
       
         <a href="tutorial2-bioimpedancespectroscopy.html" class="btn btn-neutral" title="Tutorial 2 - Bioimpedance Spectroscopy" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
@@ -242,11 +247,12 @@ The Spectra kit is using a python port of EIDORS called pyEIT. This means that y
 
     
     
-      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
-        <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
-        <script src="_static/doctools.js"></script>
-        <script src="_static/language_data.js"></script>
+      
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=8d563738"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     
 
   

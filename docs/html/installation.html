@@ -5,7 +5,8 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <title>Installation &mdash; OpenEIT 1.0.0 documentation</title>
@@ -26,6 +27,8 @@
 
   <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
   <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Tutorial 1 - Time Series" href="tutorial1-timeseries.html" />
@@ -74,9 +77,6 @@
           </a>
 
           
-            
-            
-          
 
           
 <div role="search">
@@ -97,7 +97,7 @@
               
             
             
-              <p class="caption"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
@@ -110,6 +110,8 @@
 <li class="toctree-l1"><a class="reference internal" href="tutorial1-timeseries.html">Tutorial 1 - Time Series</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial2-bioimpedancespectroscopy.html">Tutorial 2 - Bioimpedance Spectroscopy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial3-eitalgorithms.html">Tutorial 3 - EIT Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial4-firmwareupdate.html">Tutorial 4 - Updating the Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial5-rawdata.html">Tutorial 5 - Collecting Raw Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">LICENSE</a></li>
 <li class="toctree-l1"><a class="reference internal" href="help.html">HELP</a></li>
@@ -177,35 +179,61 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
             
-  <div class="section" id="installation">
-<h1>Installation<a class="headerlink" href="#installation" title="Permalink to this headline">¶</a></h1>
-<p>Below are both text/picture based installation directions and a video which takes the user from receiving and unpackaging a Spectra EIT and Bioimpedance device through to EIT image reconstructions.</p>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/Ssm7BgsbbWI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><div class="section" id="step-1-install-the-software">
-<h2>Step 1: Install the Software<a class="headerlink" href="#step-1-install-the-software" title="Permalink to this headline">¶</a></h2>
-<p>If you have OSX you can run a simple installer by downloading the following DMG then double click to install it as an application.</p>
-<p><a class="reference external" href="https://github.com/OpenEIT/OpenEIT/releases/download/v1.01/OpenEIT.zip">download the OpenEIT Installer for OSX</a></p>
-<p>If you are not running OSX or wish to tinker with the code, you will need to install the python modules by following the directions in the readme here:
-<a class="reference external" href="https://github.com/OpenEIT/OpenEIT">https://github.com/OpenEIT/OpenEIT</a></p>
+  <section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>Below are text and picture installation directions, and a video which takes you from unpacking a Spectra EIT and Bioimpedance device through to EIT image reconstructions. The video shows an earlier version of the software: where they differ, follow the text.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Ssm7BgsbbWI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><section id="step-1-install-the-software">
+<h2>Step 1: Install the Software<a class="headerlink" href="#step-1-install-the-software" title="Link to this heading"></a></h2>
+<p>The dashboard is a Python program that runs on Windows, macOS and Linux and shows its pages in your web browser.
+You need Python 3.13. Download the dashboard from GitHub and install the Python modules it uses:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">OpenEIT</span><span class="o">/</span><span class="n">OpenEIT</span><span class="o">.</span><span class="n">git</span>
+<span class="n">cd</span> <span class="n">OpenEIT</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">r</span> <span class="n">requirements</span><span class="o">.</span><span class="n">txt</span>
+</pre></div>
+</div>
+<p>The README has more detail, including installing in a virtual environment: <a class="reference external" href="https://github.com/OpenEIT/OpenEIT">https://github.com/OpenEIT/OpenEIT</a></p>
+<p>On Windows the board’s USB serial driver (VCP) is normally installed automatically. If the board doesn’t
+appear as a COM port, install it from <a class="reference external" href="https://ftdichip.com/drivers/vcp-drivers/">https://ftdichip.com/drivers/vcp-drivers/</a>.</p>
+<p>Start the dashboard:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">app</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>and open <a class="reference external" href="http://127.0.0.1:8050/">http://127.0.0.1:8050/</a> in your browser.</p>
 <p>Congratulations! You should see the software running and it will look like this:</p>
-<a class="reference internal image-reference" href="_images/software.png"><img alt="Dashboard Screenshot" src="_images/software.png" style="width: 500px;" /></a>
-</div>
-<div class="section" id="step-2-device-set-up">
-<h2>Step 2: Device Set Up<a class="headerlink" href="#step-2-device-set-up" title="Permalink to this headline">¶</a></h2>
-<p>Press the ‘ON’ button on your EIT device. Make sure that you’ve charged the battery first. You can also put some water in tank, just enough so that the electrodes are under water.</p>
-<a class="reference internal image-reference" href="_images/spectra_kit_with_fruit.jpg"><img alt="Dashboard Screenshot" src="_images/spectra_kit_with_fruit.jpg" style="width: 300px;" /></a>
-</div>
-<div class="section" id="step-3-gather-data-and-experiment">
-<h2>Step 3: Gather Data and Experiment<a class="headerlink" href="#step-3-gather-data-and-experiment" title="Permalink to this headline">¶</a></h2>
-<p>You should see the bluetooth device appear in the dropdown menu in the software and hit connect. If there is any problem, restart both the device and the software to refresh.</p>
-<p>Once you are connected you can do electical impedance image reconstructions. Just go to the reconstruction tab and then move an object around the tank. You should see the outline of the image being reconstructed. You can try different numbers of electrodes, baselining the image to change the scale, time series data for looking at impedance based changes in cells, spectroscopy to see dielectric spectrums and more.</p>
-<a class="reference internal image-reference" href="_images/picturegrid.png"><img alt="Rotating Item and Recreating an Image" src="_images/picturegrid.png" style="width: 400px;" /></a>
-</div>
-<div class="section" id="congratulations">
-<h2>Congratulations!<a class="headerlink" href="#congratulations" title="Permalink to this headline">¶</a></h2>
+<a class="reference internal image-reference" href="_images/software.png"><img alt="Dashboard Screenshot" src="_images/software.png" style="width: 500px;" />
+</a>
+</section>
+<section id="step-2-device-set-up">
+<h2>Step 2: Device Set Up<a class="headerlink" href="#step-2-device-set-up" title="Link to this heading"></a></h2>
+<p>Charge the battery first. Plug the board into your computer with its micro USB cable and turn the switch to the
+‘ON’ position. You can also put some water in the tank, just enough so that the electrodes are under water.</p>
+<a class="reference internal image-reference" href="_images/on_switch.png"><img alt="The ON switch" src="_images/on_switch.png" style="width: 300px;" />
+</a>
+<a class="reference internal image-reference" href="_images/spectra_kit_with_fruit.jpg"><img alt="Spectra kit" src="_images/spectra_kit_with_fruit.jpg" style="width: 300px;" />
+</a>
+</section>
+<section id="step-3-gather-data-and-experiment">
+<h2>Step 3: Gather Data and Experiment<a class="headerlink" href="#step-3-gather-data-and-experiment" title="Link to this heading"></a></h2>
+<p>On the <strong>Control</strong> tab, choose the board’s port from the dropdown and press <strong>Connect</strong>. If you plugged the
+board in after starting the dashboard, press <strong>Refresh ports</strong> first. The line under the buttons shows the
+board’s mode and firmware version. If a red box says the board has the original firmware, see Tutorial 4 to
+update it.</p>
+<a class="reference internal image-reference" href="_images/dashboard_control.png"><img alt="The Control tab" src="_images/dashboard_control.png" style="width: 500px;" />
+</a>
+<p>Each of the other tabs puts the board in its own mode when you open it. Go to the <strong>Imaging</strong> tab, choose 8, 16
+or 32 electrodes, and move an object around the tank: you should see its outline in the image. Press
+<strong>Baseline</strong> to compare against the tank as it is now. You can also try time series data for looking at
+impedance changes over time, spectroscopy to see dielectric spectra, and the Raw tab to look at single
+measurements in detail.</p>
+<a class="reference internal image-reference" href="_images/picturegrid.png"><img alt="Rotating Item and Recreating an Image" src="_images/picturegrid.png" style="width: 400px;" />
+</a>
+</section>
+<section id="congratulations">
+<h2>Congratulations!<a class="headerlink" href="#congratulations" title="Link to this heading"></a></h2>
 <p>You have done your first biomedical imaging experiment! This is the same method used in multi-million dollar CATSCANS, except without any harmful radiation, and can be used to see difference over time of any conductive body. Let’s try some more tutorials next to get more ideas of what you can do with it.</p>
 <p>As you go further you are welcome to edit the code, and improve upon what is already here. You can find issues listed in the github respository, or submit pull requests with your updates. We love hearing feedback about interesting experiments and applications people are investigating, so please feel free to email: <a class="reference external" href="mailto:contact&#37;&#52;&#48;mindseyebiomedical&#46;com">contact<span>&#64;</span>mindseyebiomedical<span>&#46;</span>com</a></p>
-</div>
-</div>
+</section>
+</section>
 
 
            </div>
@@ -248,11 +276,12 @@
 
     
     
-      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
-        <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
-        <script src="_static/doctools.js"></script>
-        <script src="_static/language_data.js"></script>
+      
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=8d563738"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     
 
   

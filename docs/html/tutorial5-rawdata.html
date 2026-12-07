@@ -1,0 +1,333 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Tutorial 5 - Collecting Raw Data &mdash; OpenEIT 1.0.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="FAQ" href="faq.html" />
+    <link rel="prev" title="Tutorial 4 - Updating the Firmware" href="tutorial4-firmwareupdate.html" /> 
+
+  
+  <script src="_static/js/modernizr.min.js"></script>
+
+
+  <!-- Facebook Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '436909923780066');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=436909923780066&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Facebook Pixel Code -->
+
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="index.html" class="icon icon-home"> OpenEIT
+          
+
+          
+          </a>
+
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial1-timeseries.html">Tutorial 1 - Time Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial2-bioimpedancespectroscopy.html">Tutorial 2 - Bioimpedance Spectroscopy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial3-eitalgorithms.html">Tutorial 3 - EIT Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial4-firmwareupdate.html">Tutorial 4 - Updating the Firmware</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Tutorial 5 - Collecting Raw Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">Introduction:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-1-record-from-the-dashboard-pyeit-and-eidors-formats">Step 1: Record from the Dashboard (pyEIT and EIDORS formats)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-2-look-at-one-measurement-on-the-raw-tab">Step 2: Look at One Measurement on the Raw Tab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-3-read-the-board-from-your-own-program">Step 3: Read the Board from Your Own Program</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">LICENSE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="help.html">HELP</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">OpenEIT</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html">Docs</a> &raquo;</li>
+        
+      <li>Tutorial 5 - Collecting Raw Data</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="_sources/tutorial5-rawdata.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="tutorial-5-collecting-raw-data">
+<h1>Tutorial 5 - Collecting Raw Data<a class="headerlink" href="#tutorial-5-collecting-raw-data" title="Link to this heading"></a></h1>
+<section id="introduction">
+<h2>Introduction:<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>The dashboard shows images, time series and spectra as they arrive, but you may want the data itself: to
+analyse it in Python, MATLAB or Octave, to try other reconstruction algorithms, or to check your electrodes and
+cables. There are three ways to get it: record what the board sends, capture single measurements in full detail
+on the Raw tab, or read the board’s serial port from your own program.</p>
+</section>
+<section id="step-1-record-from-the-dashboard-pyeit-and-eidors-formats">
+<h2>Step 1: Record from the Dashboard (pyEIT and EIDORS formats)<a class="headerlink" href="#step-1-record-from-the-dashboard-pyeit-and-eidors-formats" title="Link to this heading"></a></h2>
+<p>Recordings are saved in two formats: a text file for Python and pyEIT, and an EIDORS file for MATLAB or Octave.</p>
+<p>Open the tab you want to record (Imaging, Time Series or Spectroscopy), press <strong>Record</strong> in the top bar, and
+later <strong>Stop Recording</strong>. While recording, the board stays in its mode and the other tabs are greyed out.</p>
+<p>The recording is saved in the <code class="docutils literal notranslate"><span class="pre">data</span></code> folder of the OpenEIT dashboard:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">recording_&lt;date&gt;_&lt;time&gt;.txt</span></code>: every line the board sent.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recording_&lt;date&gt;_&lt;time&gt;_eidors.mat</span></code>, for imaging recordings: the frames, ready for
+<a class="reference external" href="https://eidors3d.sourceforge.net/">EIDORS</a> in MATLAB or Octave. It holds the frames (<code class="docutils literal notranslate"><span class="pre">data</span></code>, one column
+per frame), their times (<code class="docutils literal notranslate"><span class="pre">t</span></code>), the EIDORS stimulation patterns (<code class="docutils literal notranslate"><span class="pre">stimulation</span></code>), the number of electrodes
+(<code class="docutils literal notranslate"><span class="pre">n_elec</span></code>) and which Spectra electrode each EIDORS electrode is (<code class="docutils literal notranslate"><span class="pre">mux_channel</span></code>).</p></li>
+</ul>
+<p>The imaging values have no sign, so use difference imaging: compare later frames against a reference frame.
+For example, with EIDORS started:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">d</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s1">'data/recording_20261206_095539_eidors.mat'</span><span class="p">);</span>
+<span class="n">imdl</span> <span class="o">=</span> <span class="n">mk_common_model</span><span class="p">(</span><span class="s1">'c2c2'</span><span class="p">,</span> <span class="n">double</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">n_elec</span><span class="p">));</span>
+<span class="n">imdl</span><span class="o">.</span><span class="n">fwd_model</span><span class="o">.</span><span class="n">stimulation</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">stimulation</span><span class="p">;</span>
+<span class="k">if</span> <span class="n">isfield</span><span class="p">(</span><span class="n">imdl</span><span class="o">.</span><span class="n">fwd_model</span><span class="p">,</span> <span class="s1">'meas_select'</span><span class="p">)</span>
+    <span class="n">imdl</span><span class="o">.</span><span class="n">fwd_model</span> <span class="o">=</span> <span class="n">rmfield</span><span class="p">(</span><span class="n">imdl</span><span class="o">.</span><span class="n">fwd_model</span><span class="p">,</span> <span class="s1">'meas_select'</span><span class="p">);</span>
+<span class="n">end</span>
+<span class="n">vh</span> <span class="o">=</span> <span class="n">mean</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">data</span><span class="p">(:,</span> <span class="mi">1</span><span class="p">:</span><span class="mi">5</span><span class="p">),</span> <span class="mi">2</span><span class="p">);</span>                 <span class="o">%</span> <span class="n">reference</span>
+<span class="n">img</span> <span class="o">=</span> <span class="n">inv_solve</span><span class="p">(</span><span class="n">imdl</span><span class="p">,</span> <span class="n">vh</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">data</span><span class="p">(:,</span> <span class="n">end</span><span class="p">));</span>    <span class="o">%</span> <span class="n">last</span> <span class="n">frame</span> <span class="n">against</span> <span class="n">it</span>
+<span class="n">show_fem</span><span class="p">(</span><span class="n">img</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The dashboard’s <a class="reference external" href="https://github.com/OpenEIT/OpenEIT#recordings-and-eidors-files">README</a> lists everything in
+the file.</p>
+<p><strong>In Python with pyEIT:</strong> <code class="docutils literal notranslate"><span class="pre">offline.py</span></code> in the dashboard folder reads a recording’s text file and reconstructs
+it with pyEIT, the same toolbox (and the same <code class="docutils literal notranslate"><span class="pre">jac</span></code>, <code class="docutils literal notranslate"><span class="pre">greit</span></code> and <code class="docutils literal notranslate"><span class="pre">bp</span></code> algorithms) the dashboard uses. Set
+the file name and the number of electrodes at its top, and pick the reference frame and the frame to compare.</p>
+</section>
+<section id="step-2-look-at-one-measurement-on-the-raw-tab">
+<h2>Step 2: Look at One Measurement on the Raw Tab<a class="headerlink" href="#step-2-look-at-one-measurement-on-the-raw-tab" title="Link to this heading"></a></h2>
+<p>The <strong>Raw</strong> tab shows one measurement in full: the raw samples the board’s converter took of the drive current
+and of the voltage, their spectrum, and a table with the amplitude, phase, DC offset, noise, the drive current
+in microamperes, and the value imaging would report. Use it to check electrodes, cables and signal levels. It
+needs the current firmware (see Tutorial 4).</p>
+<ol class="arabic simple">
+<li><p>Choose the two drive electrodes and the two voltage electrodes (1 to 32), or pick a <strong>Preset</strong>.</p></li>
+<li><p>Choose what to capture: one imaging measurement (current, then voltage, as imaging takes it), or a longer
+recording of the voltage or the current (up to 2048 samples) for a closer look at noise.</p></li>
+<li><p>Press <strong>Capture</strong>.</p></li>
+<li><p>Press <strong>Save CSV</strong> to keep the samples: the file goes in the <code class="docutils literal notranslate"><span class="pre">data</span></code> folder.</p></li>
+</ol>
+<a class="reference internal image-reference" href="_images/dashboard_raw.png"><img alt="The Raw tab" src="_images/dashboard_raw.png" style="width: 600px;" />
+</a>
+<p>When you open another tab, the board goes back to imaging.</p>
+</section>
+<section id="step-3-read-the-board-from-your-own-program">
+<h2>Step 3: Read the Board from Your Own Program<a class="headerlink" href="#step-3-read-the-board-from-your-own-program" title="Link to this heading"></a></h2>
+<p>Close the dashboard first: only one program can use the port at a time. Open the board’s USB serial port at
+<strong>115200 baud</strong> (from Python with pyserial, or with a terminal such as CoolTerm or PuTTY). Send a mode letter
+and a newline to choose what it measures: <code class="docutils literal notranslate"><span class="pre">a</span></code> time series, <code class="docutils literal notranslate"><span class="pre">b</span></code> spectroscopy, <code class="docutils literal notranslate"><span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">d</span></code> or <code class="docutils literal notranslate"><span class="pre">e</span></code> imaging
+with 8, 16 or 32 electrodes. The board then sends one line per result:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Line</p></th>
+<th class="head"><p>What it is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">magnitudes:</span> <span class="pre">382.3,223.3,...</span></code></p></td>
+<td><p>One imaging frame</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">397.6875</span></code></p></td>
+<td><p>One time series value (100 a second)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">magnitudes:200;</span> <span class="pre">84.0625</span></code></p></td>
+<td><p>One spectroscopy frequency (Hz) and its value</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#OpenEIT</span> <span class="pre">fw=...</span> <span class="pre">mode=d</span> <span class="pre">n=192</span></code></p></td>
+<td><p>Status: firmware version, mode, values per line</p></td>
+</tr>
+</tbody>
+</table>
+<p>Lines that start with <code class="docutils literal notranslate"><span class="pre">#</span></code> are status and settings lines; skip them when reading data. The Firmware
+repository’s <a class="reference external" href="https://github.com/OpenEIT/Firmware#using-the-firmware">README</a> describes every command and line.</p>
+<p>Congratulations! You now have your measurements to analyse any way you like.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="faq.html" class="btn btn-neutral float-right" title="FAQ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="tutorial4-firmwareupdate.html" class="btn btn-neutral" title="Tutorial 4 - Updating the Firmware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2018, Jean Rintoul
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    
+    
+      
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=8d563738"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+
+  
+
+  <script type="text/javascript" src="_static/js/theme.js"></script>
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

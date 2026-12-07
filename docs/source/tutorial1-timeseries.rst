@@ -44,17 +44,23 @@ This is going to depend on what area you are interested in measuring, but the th
 Step 3: Gather Data and Experiment!
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Press the 'ON' button on your EIT device. Make sure that you've charged the battery first. Start the software that you installed by following the installation section of this document. You should see the bluetooth device appear in the dropdown menu in the software and hit connect. If there is any problem, restart both the device and the software to refresh. 
+Charge the battery, plug the board in with its USB cable and turn it on. Start the dashboard (see the
+installation section), and connect to the board on the **Control** tab.
 
-Now the important part - on the Control screen type 'A' in the box to send data and hit send, this will switch it into time series data collection mode. Now simply click on the time series tab of the software, and you should see your data. 
+Now open the **Time Series** tab: it puts the board in time series mode by itself, and you should see your data.
 
 .. image:: ./images/timeseriesexample.png
   :width: 600
-  :alt: Time series data of lungs and heart. 
+  :alt: Time series data of lungs and heart.
 
-You will see the raw signal, a filtered signal and an FFT of your data. If you are having any troubles getting a good signal try experimenting with electrode position.
+You will see the raw signal, a filtered signal (a 3 Hz low pass) and the power spectrum of your data. The titles
+give the sample rate, Fs: with the current firmware the board sends 100 impedance values a second, so the
+spectrum reaches 50 Hz, enough to follow the shape of a heartbeat. The graph shows the last 20 seconds. Advanced
+users can change the rate from the Control tab's command box with ``m t=<values a second>`` (1 to 500); with
+the original firmware it is about 25 a second. If you are having any troubles getting a good signal try
+experimenting with electrode position.
 
-A little not on what you are seeing. It's quite different though correlated with the ECG signal. ICG is actually measuring the mechanical movement of blood through your heart valves(indeed it can do this on any other part of the body).
+A little note on what you are seeing. It's quite different though correlated with the ECG signal. ICG is actually measuring the mechanical movement of blood through your heart valves(indeed it can do this on any other part of the body).
 
 .. image:: ./images/impedance_cardiography.png
   :width: 400
