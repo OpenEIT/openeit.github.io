@@ -210,17 +210,25 @@ Buy it from <a class="reference external" href="https://shop-us.segger.com/produ
 not allow commercial use; for that, use one of SEGGER’s commercial J-Link models. Check that its cable fits the
 board’s programming header, or get an adapter. The FAQ (question 5) has the same details.</p>
 <ol class="arabic">
-<li><p>Install the build tools, following the guide in the Firmware repository: <a class="reference external" href="https://github.com/OpenEIT/Firmware/blob/main/gcc/README.md">gcc/README.md</a>.</p></li>
+<li><p>Download <code class="docutils literal notranslate"><span class="pre">spectra-full-&lt;version&gt;-jlink.hex</span></code> (the bootloader and the firmware together) from the
+<a class="reference external" href="https://github.com/OpenEIT/Firmware/releases/latest">latest firmware release</a>, and install
+<a class="reference external" href="https://www.segger.com/downloads/jlink/">J-Link Software</a> from SEGGER.</p></li>
 <li><p>Connect the J-Link to the board. Power the board from its battery and <strong>unplug the USB cable</strong>: the J-Link
 and the USB serial port can’t be used at the same time.</p></li>
-<li><p>Run the one-time install, as described in
-<a class="reference external" href="https://github.com/OpenEIT/Firmware/blob/main/bootloader/README.md#one-time-install-j-link">bootloader/README.md</a>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="n">bootloader</span>
-<span class="n">make</span> <span class="n">flash</span><span class="o">-</span><span class="n">full</span>
+<li><p>In the folder with the downloaded file, open J-Link Commander and load it (use the file’s full name):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">JLink</span><span class="o">.</span><span class="n">exe</span> <span class="o">-</span><span class="n">device</span> <span class="n">ADuCM350</span> <span class="o">-</span><span class="k">if</span> <span class="n">SWD</span> <span class="o">-</span><span class="n">speed</span> <span class="mi">4000</span> <span class="o">-</span><span class="n">autoconnect</span> <span class="mi">1</span>
+<span class="n">r</span>
+<span class="n">h</span>
+<span class="n">loadfile</span> <span class="n">spectra</span><span class="o">-</span><span class="n">full</span><span class="o">-</span><span class="mf">2.15.0</span><span class="o">-</span><span class="n">jlink</span><span class="o">.</span><span class="n">hex</span>
+<span class="n">r</span>
+<span class="n">g</span>
+<span class="n">qc</span>
 </pre></div>
 </div>
-<p>On Windows, add the J-Link path and Python name, for example
-<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">flash-full</span> <span class="pre">JLINK=&quot;/c/Program</span> <span class="pre">Files/SEGGER/JLink_V998/JLink.exe&quot;</span> <span class="pre">PYTHON=python</span></code>.</p>
+<p>If you’d rather build it yourself, install the build tools
+(<a class="reference external" href="https://github.com/OpenEIT/Firmware/blob/main/gcc/README.md">gcc/README.md</a>) and run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">flash-full</span></code> in the
+Firmware repository’s <code class="docutils literal notranslate"><span class="pre">bootloader</span></code> folder, as described in
+<a class="reference external" href="https://github.com/OpenEIT/Firmware/blob/main/bootloader/README.md#one-time-install-j-link">bootloader/README.md</a>.</p>
 </li>
 <li><p>Unplug the J-Link, plug in the USB cable, and connect on the Control tab. The line under the buttons now
 shows the firmware version, and the red box is gone.</p></li>
@@ -229,15 +237,12 @@ shows the firmware version, and the red box is gone.</p></li>
 <section id="step-3-update-over-usb">
 <h2>Step 3: Update over USB<a class="headerlink" href="#step-3-update-over-usb" title="Link to this heading"></a></h2>
 <p>From now on you don’t need the J-Link.</p>
-<ol class="arabic">
-<li><p>Build the firmware for the bootloader, in the Firmware repository’s <code class="docutils literal notranslate"><span class="pre">gcc</span></code> folder:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="n">BOOTLOADER</span><span class="o">=</span><span class="mi">1</span>
-</pre></div>
-</div>
-<p>This makes <code class="docutils literal notranslate"><span class="pre">gcc/build_app/openeit.hex</span></code>.</p>
-</li>
+<ol class="arabic simple">
+<li><p>Download <code class="docutils literal notranslate"><span class="pre">openeit-&lt;version&gt;-usb-update.hex</span></code> from the
+<a class="reference external" href="https://github.com/OpenEIT/Firmware/releases/latest">latest firmware release</a>. (To build it yourself instead, run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">BOOTLOADER=1</span></code> in the
+Firmware repository’s <code class="docutils literal notranslate"><span class="pre">gcc</span></code> folder, which makes <code class="docutils literal notranslate"><span class="pre">gcc/build_app/openeit.hex</span></code>.)</p></li>
 <li><p>On the dashboard’s <strong>Control</strong> tab, in the <strong>Firmware update</strong> section, drop that file in the box (or choose
-it). The dashboard checks the file and refuses one built without <code class="docutils literal notranslate"><span class="pre">BOOTLOADER=1</span></code>.</p></li>
+it). The dashboard checks the file and refuses one that isn’t made for the bootloader.</p></li>
 <li><p>Press <strong>Update firmware</strong>. The dashboard disconnects, updates the board (erase, write, CRC check), then
 reconnects and puts the board back in the mode it was in.</p></li>
 </ol>

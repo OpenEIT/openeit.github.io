@@ -38,17 +38,25 @@ Buy it from `SEGGER's web shop <https://shop-us.segger.com/product-category/debu
 not allow commercial use; for that, use one of SEGGER's commercial J-Link models. Check that its cable fits the
 board's programming header, or get an adapter. The FAQ (question 5) has the same details.
 
-1. Install the build tools, following the guide in the Firmware repository: `gcc/README.md <https://github.com/OpenEIT/Firmware/blob/main/gcc/README.md>`_.
+1. Download ``spectra-full-<version>-jlink.hex`` (the bootloader and the firmware together) from the
+   `latest firmware release <https://github.com/OpenEIT/Firmware/releases/latest>`_, and install
+   `J-Link Software <https://www.segger.com/downloads/jlink/>`_ from SEGGER.
 2. Connect the J-Link to the board. Power the board from its battery and **unplug the USB cable**: the J-Link
    and the USB serial port can't be used at the same time.
-3. Run the one-time install, as described in
-   `bootloader/README.md <https://github.com/OpenEIT/Firmware/blob/main/bootloader/README.md#one-time-install-j-link>`_::
+3. In the folder with the downloaded file, open J-Link Commander and load it (use the file's full name)::
 
-    cd bootloader
-    make flash-full
+    JLink.exe -device ADuCM350 -if SWD -speed 4000 -autoconnect 1
+    r
+    h
+    loadfile spectra-full-2.15.0-jlink.hex
+    r
+    g
+    qc
 
-   On Windows, add the J-Link path and Python name, for example
-   ``make flash-full JLINK="/c/Program Files/SEGGER/JLink_V998/JLink.exe" PYTHON=python``.
+   If you'd rather build it yourself, install the build tools
+   (`gcc/README.md <https://github.com/OpenEIT/Firmware/blob/main/gcc/README.md>`_) and run ``make flash-full`` in the
+   Firmware repository's ``bootloader`` folder, as described in
+   `bootloader/README.md <https://github.com/OpenEIT/Firmware/blob/main/bootloader/README.md#one-time-install-j-link>`_.
 4. Unplug the J-Link, plug in the USB cable, and connect on the Control tab. The line under the buttons now
    shows the firmware version, and the red box is gone.
 
@@ -57,13 +65,11 @@ Step 3: Update over USB
 
 From now on you don't need the J-Link.
 
-1. Build the firmware for the bootloader, in the Firmware repository's ``gcc`` folder::
-
-    make BOOTLOADER=1
-
-   This makes ``gcc/build_app/openeit.hex``.
+1. Download ``openeit-<version>-usb-update.hex`` from the
+   `latest firmware release <https://github.com/OpenEIT/Firmware/releases/latest>`_. (To build it yourself instead, run ``make BOOTLOADER=1`` in the
+   Firmware repository's ``gcc`` folder, which makes ``gcc/build_app/openeit.hex``.)
 2. On the dashboard's **Control** tab, in the **Firmware update** section, drop that file in the box (or choose
-   it). The dashboard checks the file and refuses one built without ``BOOTLOADER=1``.
+   it). The dashboard checks the file and refuses one that isn't made for the bootloader.
 3. Press **Update firmware**. The dashboard disconnects, updates the board (erase, write, CRC check), then
    reconnects and puts the board back in the mode it was in.
 
