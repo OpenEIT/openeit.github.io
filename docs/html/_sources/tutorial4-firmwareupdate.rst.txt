@@ -29,7 +29,7 @@ Step 2: One-Time Install with a J-Link
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 A board with the original firmware has no USB bootloader, so the first install needs a SEGGER J-Link
-programmer connected to the board's programming header. It writes the current firmware and the bootloader in
+programmer (the FAQ says where to get one, question 5) connected to the board's programming header. It writes the current firmware and the bootloader in
 one go.
 
 1. Install the build tools, following the guide in the Firmware repository: `gcc/README.md <https://github.com/OpenEIT/Firmware/blob/main/gcc/README.md>`_.

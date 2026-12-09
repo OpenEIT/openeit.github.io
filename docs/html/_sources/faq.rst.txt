@@ -45,3 +45,10 @@ Question 4:
 Below is a link to the repositories. If you'd like to collaborate on this project, have a look at the issues existing in each of the repositories and create a pull request to solve one, or create an issue of your own. 
 
 `Code <https://github.com/openeit>`_ 
+
+
+Question 5: 
+^^^^^^^^^^^^^^  
+**Where can I get a J-Link to install the current firmware?**
+
+A board with the original firmware needs a SEGGER J-Link once, to install the current firmware and the USB bootloader (see Tutorial 4); after that, firmware updates go over the USB cable. The J-Link has to support SWD. For non-profit educational, hobby and personal use, the low-cost `J-Link EDU Mini <https://www.segger.com/products/debug-probes/j-link/models/j-link-edu-mini/>`_ does SWD and is sold to students, hobbyists and private users through `SEGGER's web shop <https://shop-us.segger.com/product-category/debug-probes/>`_. Its licence does not allow commercial use: for that, use one of SEGGER's commercial J-Link models. Check that the J-Link's cable fits the board's programming header, or get an adapter for it.
