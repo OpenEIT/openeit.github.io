@@ -6,12 +6,13 @@ Buy a Spectra EIT kit!
 
 Support this effort by getting your own kit! 
 
-`<https://mindseyelabs.org/>`_
+`Spectra: open-source EIT and bioimpedance spectroscopy system <https://mindseyelabs.org/products/spectra-eit-kit>`_
 
 .. image:: ./images/spectra-whitebackground.png
   :height: 250
   :align: center
   :alt: Spectra Kit
+  :target: https://mindseyelabs.org/products/spectra-eit-kit
 
 Donate!
 ^^^^^^^^^
