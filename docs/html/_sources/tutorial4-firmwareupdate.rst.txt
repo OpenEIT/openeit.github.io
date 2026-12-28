@@ -48,7 +48,7 @@ board's programming header, or get an adapter. The FAQ (question 5) has the same
     JLink.exe -device ADuCM350 -if SWD -speed 4000 -autoconnect 1
     r
     h
-    loadfile spectra-full-2.15.0-jlink.hex
+    loadfile spectra-full-2.16.0-jlink.hex
     r
     g
     qc
