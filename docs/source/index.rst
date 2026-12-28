@@ -23,6 +23,11 @@ This project took lots of time and effort. If you'd like to see it maintained an
 
 
 
+Ways to Contribute
+^^^^^^^^^^^^^^^^^^^
+
+Send us examples of how you use EIT or bioimpedance spectroscopy, or pick up an open task. See :doc:`contribute`.
+
 Save Your Data for pyEIT and EIDORS
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -110,6 +115,7 @@ Guide
    tutorial4-firmwareupdate
    tutorial5-rawdata
    faq
+   contribute
    license
    help
 
