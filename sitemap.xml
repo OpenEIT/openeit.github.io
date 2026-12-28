@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://openeit.github.io/docs/html/index.html</loc></url>
+  <url><loc>https://openeit.github.io/docs/html/introduction.html</loc></url>
+  <url><loc>https://openeit.github.io/docs/html/installation.html</loc></url>
+  <url><loc>https://openeit.github.io/docs/html/tutorial1-timeseries.html</loc></url>
+  <url><loc>https://openeit.github.io/docs/html/tutorial2-bioimpedancespectroscopy.html</loc></url>
+  <url><loc>https://openeit.github.io/docs/html/tutorial3-eitalgorithms.html</loc></url>
+  <url><loc>https://openeit.github.io/docs/html/tutorial4-firmwareupdate.html</loc></url>
+  <url><loc>https://openeit.github.io/docs/html/tutorial5-rawdata.html</loc></url>
+  <url><loc>https://openeit.github.io/docs/html/faq.html</loc></url>
+  <url><loc>https://openeit.github.io/docs/html/help.html</loc></url>
+</urlset>
