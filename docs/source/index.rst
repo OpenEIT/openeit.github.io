@@ -14,6 +14,10 @@ Support this effort by getting your own kit!
   :alt: Spectra Kit
   :target: https://mindseyelabs.org/products/spectra-eit-kit?utm_source=openeit_docs&utm_medium=referral
 
+Get updates
+^^^^^^^^^^^
+Hear about new firmware, software and tutorials for Spectra and OpenEIT, no more than once every month or two. `Sign up for the Mindseye Labs newsletter <https://mindseyelabs.org/?utm_source=openeit_docs&utm_medium=referral&utm_campaign=newsletter>`_ (the signup form is on the homepage).
+
 Donate!
 ^^^^^^^^^
 This project took lots of time and effort. If you'd like to see it maintained and a next revision come out, we'd love and need your support! Imagine a world where everyone had access to medical imaging! You can make a difference - every little bit counts. 
