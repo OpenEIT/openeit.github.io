@@ -16,7 +16,7 @@ Support this effort by getting your own kit!
 
 Get updates
 ^^^^^^^^^^^
-Hear about new firmware, software and tutorials for Spectra and OpenEIT, no more than once every month or two. `Sign up for the Mindseye Labs newsletter <https://mindseyelabs.org/?utm_source=openeit_docs&utm_medium=referral&utm_campaign=newsletter>`_ (the signup form is on the homepage).
+Hear about new firmware, software and tutorials for Spectra and OpenEIT, no more than once every month or two. `Sign up for the Mindseye Labs newsletter <https://mindseyelabs.org/pages/newsletter?utm_source=openeit_docs&utm_medium=referral&utm_campaign=newsletter>`_.
 
 Donate!
 ^^^^^^^^^
